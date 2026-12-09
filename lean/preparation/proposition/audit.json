@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A finset containing zero fails positivity. Empty and singleton sets fail the cardinality hypothesis.",
+      "clause": "finite-positive-integer-sets",
+      "conclusion": "For each admissible A, the comparison concerns the sumset, product set and cardinality built from A.",
+      "definitions": "A Finset has distinct elements. The positive elements of ℕ are exactly the positive integers that form the domain on page 2.",
+      "dependencies": "Lean Finset gives finite sets without multiplicity, and the natural-number order expresses strict positivity.",
+      "hypotheses": "Every member must satisfy 0 < a, and the following cardinality hypothesis is applied to the very same set A.",
+      "nonvacuity": "The set {1,2} satisfies both antecedents and is a positive-integer set of the least permitted size.",
+      "quantifiers": "The initial binder ranges over every finite natural-number set. The inner universal binder tests positivity of each of its members.",
+      "scope_and_credit": "Kevin O’Bryant states Conjecture 2 for positive integers on page 2. Section 5.2 explicitly distinguishes other domains.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 2 the premise is true. There are no admitted instances with n less than 2 and no upper bound on n.",
+      "clause": "cardinality-threshold",
+      "conclusion": "The base of the real power is exactly the cardinality already checked against the lower threshold.",
+      "definitions": "Finset.card returns the number of distinct members of A. The real cast in the base preserves that same integer.",
+      "dependencies": "Finset.card and the canonical natural-to-real cast preserve the source's cardinality before exponentiation.",
+      "hypotheses": "The inclusive threshold 2 ≤ A.card states the premise n ≥ 2 verbatim as a natural-number inequality.",
+      "nonvacuity": "For each natural n ≥ 2 the set of integers from 1 to n has cardinality n and positive members.",
+      "quantifiers": "The original n is determined by A. Binding n separately with n = |A| is equivalent to substituting A.card throughout.",
+      "scope_and_credit": "Page 2 includes every n ≥ 2. The n ≤ 32 limit of O’Bryant's dataset belongs to the empirical discussion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Choosing x = y contributes 2x. Distinct ordered pairs such as (x,y) and (y,x) count as a single sum when their values coincide.",
+      "clause": "pointwise-sums",
+      "conclusion": "Finset.card counts each attained sum once, and its cast supplies the real-valued summand for the comparison.",
+      "definitions": "Finset.mem_add identifies membership in the pointwise sum with existence of x,y in A whose ordinary sum is the candidate value.",
+      "dependencies": "Mathlib's Pointwise scope selects the Finset addition instance from the imported pointwise finset module.",
+      "hypotheses": "Both inputs are taken from the given positive-integer set, with no distinctness constraint on the two inputs.",
+      "nonvacuity": "For A = {1,2}, the admitted input pair (1,1) gives 2 and the full sumset is {2,3,4}.",
+      "quantifiers": "The membership condition allows every x and every y in the same A, including the choice y = x.",
+      "scope_and_credit": "O’Bryant defines A+A on page 1 and uses its distinct-value cardinality in Conjecture 2 on page 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A repeated input contributes its square, and multiple pairs that give a common product produce one finset element.",
+      "clause": "pointwise-products",
+      "conclusion": "Finset.card counts the distinct attained products, then the real cast gives the second summand of the inequality.",
+      "definitions": "Finset.mem_mul identifies membership in the pointwise product with an attained ordinary natural-number product.",
+      "dependencies": "Mathlib's Pointwise scope selects Finset multiplication. Finset.mem_mul gives exactly the existential membership test.",
+      "hypotheses": "The factors both come from the same positive-integer set A. There is no restriction on shared factors or equal inputs.",
+      "nonvacuity": "For A = {1,2}, the squares contribute 1 and 4, and the two mixed pairs both contribute the single value 2.",
+      "quantifiers": "The product operation ranges independently over both members of A, even when the two chosen members coincide.",
+      "scope_and_credit": "The product set AA is defined on page 1. Its cardinality is added to that of A+A in Conjecture 2 on page 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is allowed by the weak comparison. A value common to both output sets contributes once to each separate cardinality.",
+      "clause": "golden-ratio-inequality",
+      "conclusion": "Lean places the lower bound to the left of ≤. Its right side adds the two separately counted cardinalities with coefficient 1.",
+      "definitions": "Real.goldenRatio unfolds to (1 + Real.sqrt 5) / 2. The power on the cast cardinality uses Real.rpow.",
+      "dependencies": "The real-power and golden-ratio Mathlib imports determine the exponent and power, and usual real addition and order compare the cast cardinalities.",
+      "hypotheses": "The cardinality restriction gives a real base of at least 2, so the expression agrees with the usual positive-base real power.",
+      "nonvacuity": "For A = {1,2} the cardinality sum is 6, while the power of 2 is less than 4 since the golden ratio is less than 2.",
+      "quantifiers": "One real inequality is asserted for each A meeting both hypotheses. The exponent is fixed independently of A.",
+      "scope_and_credit": "Page 2 conjectures exactly this inequality. Section 3.5 motivates it with Figure 6 and gives a counterexample for the higher exponent 1.645.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fc317212b1967c2a7b97f314cdc3711d2e7f059867ad84861cf2631215005ce7",
+  "repository": "lean4human/L4H-20261209-062000-3B81-OBryantGoldenRatioSumProductBound",
+  "reviewer_operation": "site-review-1ZrHXTuPYnOWXalRip9SDNEh4SIKePmBHNoOjvM8lcQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Page 2 of arXiv:2411.08139v2 universally quantifies a set of n ≥ 2 positive integers and asks for its sum and product cardinalities added together to dominate the real power with exponent (1 + √5)/2. Every such set is a Finset ℕ satisfying the two antecedents, and every Lean input satisfying them represents such a set. Page 1 defines both pointwise operations using all pairs. The membership equivalences for Finset addition and multiplication identify the output sets and justify their exact cardinalities. The natural-to-real cast preserves the numbers counted, and unfolding Real.goldenRatio and the real power instance gives the displayed bound. Section 3.5 attributes the proposal to the empirical minima in Figure 6 and gives a different exponent to which the 32-element counterexample applies.",
+  "source_digest": "d2660a410daee686cc115df4330785411cdbbf66be22541c62accfa6754a3ad8",
+  "target_id": "proposition"
+}
