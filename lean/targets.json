@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-062000-3B81-OBryantGoldenRatioSumProductBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove or disprove the following conjecture. For every finite set $A$ of $n\\ge 2$ positive integers,\n$$|A+A|+|AA|\\ge |A|^{(1+\\sqrt{5})/2}.$$",
+          "title": "O’Bryant’s Conjecture 2 on the golden-ratio sum–product bound",
+          "value": "The conjecture gives an explicit lower bound with coefficient 1 for the combined number of distinct sums and products at every cardinality n ≥ 2."
+        },
+        "zh": {
+          "statement": "证明或否证以下猜想。对每个由 $n\\ge 2$ 个正整数组成的有限集 $A$，有\n$$|A+A|+|AA|\\ge |A|^{(1+\\sqrt{5})/2}.$$",
+          "title": "O’Bryant 猜想 2：正整数集的黄金比例指数和积下界",
+          "value": "该猜想对每个基数 n ≥ 2，给出了不同和与不同积的个数之和的显式下界，且下界的系数为 1。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Kevin O’Bryant"
+        ],
+        "locator": "§1 (Introduction), Conjecture 2, printed p. 2 and PDF p. 2. The sumset and product set are defined on p. 1.",
+        "path": "README.md",
+        "prior_credit": "Kevin O’Bryant proposed the bound and gave the empirical motivation in §3.5, Figure 6. His 32-element example on p. 13 rules out replacing the exponent by 1.645. Theorems 5 and 6 determine the full small-cardinality spectra for positive integers through n=6.",
+        "revision": "74876fd426506bd5c2cb812bae1cd91214eb40b1",
+        "sha256": "d2660a410daee686cc115df4330785411cdbbf66be22541c62accfa6754a3ad8"
+      },
+      "state": "preparing",
+      "target_digest": "9f6ced8551ca8c7f52926d0d2bee4df6a65d7bf818a80bbc9b9eb5b4d21ccbec"
+    }
+  }
 }
