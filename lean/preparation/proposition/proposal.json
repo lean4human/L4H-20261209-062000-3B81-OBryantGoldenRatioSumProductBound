@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every finite set $A$ of $n\\ge 2$ positive integers",
+      "id": "finite-positive-integer-sets",
+      "lean_fragment": "∀ A : Finset ℕ, (∀ a ∈ A, 0 < a) → 2 ≤ A.card →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $n=|A|$, $A+A=\\{x+y:x,y\\in A\\}$, and $AA=\\{xy:x,y\\in A\\}$.",
+      "id": "cardinality-threshold",
+      "lean_fragment": "2 ≤ A.card →\n    (A.card : ℝ) ^ Real.goldenRatio",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$A+A=\\{x+y:x,y\\in A\\}$",
+      "id": "pointwise-sums",
+      "lean_fragment": "((A + A).card : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$AA=\\{xy:x,y\\in A\\}$. Each cardinality counts distinct values and pairs with $x=y$ are allowed.",
+      "id": "pointwise-products",
+      "lean_fragment": "((A * A).card : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$|A+A|+|AA|\\ge |A|^{(1+\\sqrt{5})/2}.$$",
+      "id": "golden-ratio-inequality",
+      "lean_fragment": "(A.card : ℝ) ^ Real.goldenRatio ≤ ((A + A).card : ℝ) + ((A * A).card : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-74876fd426506bd5c2cb812bae1cd91214eb40b1",
+  "reading": {
+    "en": {
+      "contribution": "A proof would establish the coefficient-one golden-ratio lower bound at every admissible cardinality. A disproof would give a positive-integer set of size at least two violating that comparison.",
+      "credit": "Kevin O’Bryant states Conjecture 2 on page 2 of arXiv:2411.08139v2. His page 13 example rules out exponent 1.645. Theorems 5 and 6 give the positive-integer spectra through size six.",
+      "motivation": "Section 3.5 uses Figure 6 to motivate an explicit lower bound on the combined number of distinct sums and products of equally sized positive-integer sets.",
+      "statement": "Prove or disprove the following conjecture. For every finite set $A$ of $n\\ge 2$ positive integers,\n$$|A+A|+|AA|\\ge |A|^{(1+\\sqrt{5})/2}.$$",
+      "title": "O’Bryant’s Conjecture 2 on the golden-ratio sum–product bound"
+    },
+    "zh": {
+      "contribution": "证明将给出每个许可基数下系数为一的黄金比例指数下界。否证需要一个至少有两个元素且违反该不等式的正整数集。",
+      "credit": "Kevin O’Bryant 在 arXiv:2411.08139v2 第 2 页陈述猜想 2。第 13 页的例子排除指数 1.645。定理 5 和 6 给出基数至六的正整数和积谱。",
+      "motivation": "第 3.5 节图 6 考察同样大小的正整数集所产生的不同和与不同积的个数之和，并由此提出显式下界。",
+      "statement": "证明或否证以下猜想。对每个由 $n\\ge 2$ 个正整数组成的有限集 $A$，有\n$$|A+A|+|AA|\\ge |A|^{(1+\\sqrt{5})/2}.$$",
+      "title": "O’Bryant 猜想 2：正整数集的黄金比例指数和积下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-062000-3B81-OBryantGoldenRatioSumProductBound",
+  "review_scope": {
+    "boundary_cases": "Zero cannot appear in A. Cardinality two is included, and equal input pairs contribute sums and products. The order is weak, and the aggregate counts a common value in both cardinalities.",
+    "correspondence": {
+      "conclusion": "The sum of the two cardinalities is at least the cardinality of A raised to the real exponent (1 + √5)/2.",
+      "correspondence": "Finset ℕ and memberwise positivity represent exactly A. The cardinality threshold, pointwise operations, real casts and Real.goldenRatio preserve the displayed inequality for each such set.",
+      "definitions": "A is a finite positive-integer set. A+A and AA collect the values of x+y and xy for all x,y in A, including equal inputs. Each cardinality counts distinct outputs.",
+      "hypotheses": "Every member of A is a positive integer and its cardinality n is at least two.",
+      "reviewer": "site-review-1ZrHXTuPYnOWXalRip9SDNEh4SIKePmBHNoOjvM8lcQ",
+      "scope": "Conjecture 2 concerns every positive-integer set of size at least two. Figure 6 and the exponent-1.645 example explain the proposed exponent, and Conjecture 1 and the Section 5 spectrum questions have separate conclusions.",
+      "source_statement": "Kevin O’Bryant, Visualizing the Sum-Product Conjecture, arXiv:2411.08139v2, §1, Conjecture 2, printed and PDF page 2. Page 1 defines A+A and AA."
+    },
+    "dependencies": "The frozen file compiled under Lean 4.35.0 with Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The imports define pointwise Finset operations, the real-power instance and the golden ratio.",
+    "domains": "All finite subsets of the strictly positive integers, with an inequality of real numbers obtained by coercing the three set cardinalities.",
+    "nonvacuity": "The positive-integer set {1,2} meets the hypotheses and produces three sums and three products. The sets of consecutive integers from 1 to n give instances at every admissible size.",
+    "preparer": "site-publication-74876fd426506bd5c2cb812bae1cd91214eb40b1",
+    "reviewer": "site-review-1ZrHXTuPYnOWXalRip9SDNEh4SIKePmBHNoOjvM8lcQ",
+    "source_sha256": "d2660a410daee686cc115df4330785411cdbbf66be22541c62accfa6754a3ad8",
+    "target_digest": "9f6ced8551ca8c7f52926d0d2bee4df6a65d7bf818a80bbc9b9eb5b4d21ccbec"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Kevin O’Bryant"
+    ],
+    "locator": "§1 (Introduction), Conjecture 2, printed p. 2 and PDF p. 2. The sumset and product set are defined on p. 1.",
+    "path": "README.md",
+    "prior_credit": "Kevin O’Bryant proposed the bound and gave the empirical motivation in §3.5, Figure 6. His 32-element example on p. 13 rules out replacing the exponent by 1.645. Theorems 5 and 6 determine the full small-cardinality spectra for positive integers through n=6.",
+    "revision": "74876fd426506bd5c2cb812bae1cd91214eb40b1",
+    "sha256": "d2660a410daee686cc115df4330785411cdbbf66be22541c62accfa6754a3ad8"
+  },
+  "source_digest": "d2660a410daee686cc115df4330785411cdbbf66be22541c62accfa6754a3ad8",
+  "sources": {
+    "README.md": {
+      "sha256": "d2660a410daee686cc115df4330785411cdbbf66be22541c62accfa6754a3ad8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Group.Pointwise.Finset.Basic\nimport Mathlib.Analysis.SpecialFunctions.Pow.Real\nimport Mathlib.NumberTheory.Real.GoldenRatio\n\nopen scoped Pointwise\n\n/-- O’Bryant’s Conjecture 2 in arXiv:2411.08139v2, p. 2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ A : Finset ℕ, (∀ a ∈ A, 0 < a) → 2 ≤ A.card →\n    (A.card : ℝ) ^ Real.goldenRatio ≤ ((A + A).card : ℝ) + ((A * A).card : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "9f6ced8551ca8c7f52926d0d2bee4df6a65d7bf818a80bbc9b9eb5b4d21ccbec"
+  },
+  "target_id": "proposition"
+}
