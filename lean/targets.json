@@ -24,6 +24,30 @@
           "value": "该猜想对每个基数 n ≥ 2，给出了不同和与不同积的个数之和的显式下界，且下界的系数为 1。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero cannot appear in A. Cardinality two is included, and equal input pairs contribute sums and products. The order is weak, and the aggregate counts a common value in both cardinalities.",
+        "correspondence": {
+          "conclusion": "The sum of the two cardinalities is at least the cardinality of A raised to the real exponent (1 + √5)/2.",
+          "correspondence": "Finset ℕ and memberwise positivity represent exactly A. The cardinality threshold, pointwise operations, real casts and Real.goldenRatio preserve the displayed inequality for each such set.",
+          "definitions": "A is a finite positive-integer set. A+A and AA collect the values of x+y and xy for all x,y in A, including equal inputs. Each cardinality counts distinct outputs.",
+          "hypotheses": "Every member of A is a positive integer and its cardinality n is at least two.",
+          "reviewer": "site-review-1ZrHXTuPYnOWXalRip9SDNEh4SIKePmBHNoOjvM8lcQ",
+          "scope": "Conjecture 2 concerns every positive-integer set of size at least two. Figure 6 and the exponent-1.645 example explain the proposed exponent, and Conjecture 1 and the Section 5 spectrum questions have separate conclusions.",
+          "source_statement": "Kevin O’Bryant, Visualizing the Sum-Product Conjecture, arXiv:2411.08139v2, §1, Conjecture 2, printed and PDF page 2. Page 1 defines A+A and AA."
+        },
+        "dependencies": "The frozen file compiled under Lean 4.35.0 with Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The imports define pointwise Finset operations, the real-power instance and the golden ratio.",
+        "domains": "All finite subsets of the strictly positive integers, with an inequality of real numbers obtained by coercing the three set cardinalities.",
+        "evidence": {
+          "audit_sha256": "ac204548bbb369bab759b3589691e2bb73c907842dfdd5005cde4c377452fea1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fc317212b1967c2a7b97f314cdc3711d2e7f059867ad84861cf2631215005ce7"
+        },
+        "nonvacuity": "The positive-integer set {1,2} meets the hypotheses and produces three sums and three products. The sets of consecutive integers from 1 to n give instances at every admissible size.",
+        "preparer": "site-publication-74876fd426506bd5c2cb812bae1cd91214eb40b1",
+        "reviewer": "site-review-1ZrHXTuPYnOWXalRip9SDNEh4SIKePmBHNoOjvM8lcQ",
+        "source_sha256": "d2660a410daee686cc115df4330785411cdbbf66be22541c62accfa6754a3ad8",
+        "target_digest": "9f6ced8551ca8c7f52926d0d2bee4df6a65d7bf818a80bbc9b9eb5b4d21ccbec"
+      },
       "source": {
         "authors": [
           "Kevin O’Bryant"
@@ -34,7 +58,7 @@
         "revision": "74876fd426506bd5c2cb812bae1cd91214eb40b1",
         "sha256": "d2660a410daee686cc115df4330785411cdbbf66be22541c62accfa6754a3ad8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9f6ced8551ca8c7f52926d0d2bee4df6a65d7bf818a80bbc9b9eb5b4d21ccbec"
     }
   }
